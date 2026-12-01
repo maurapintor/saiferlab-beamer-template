@@ -1,0 +1,53 @@
+% Minimal example. Compile from the repository root:
+%   latexmk -pdf example.tex
+\documentclass[aspectratio=169]{beamer}
+\newcommand{\saiferdir}{./}   % the template is in the current directory
+\input{saiferlab}
+
+\begin{document}
+
+\saifertitle{Presentation title}{Author Name}
+  {author@unica.it\\ Department of Electrical and Electronic Engineering\\ University of Cagliari}
+  {Event, place, date}
+
+\sectionframe{Part 1}{Section title}
+
+\begin{frame}
+\frametitle{Text and blocks}
+\begin{itemize}
+  \item Plain item, with \alert{alerted text} and \code{inline code}
+  \item Another item
+\end{itemize}
+\begin{block}{Block}Regular block.\end{block}
+\begin{alertblock}{Alert block}Warning.\end{alertblock}
+\begin{exampleblock}{Example block}Example.\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+\frametitle{Diagrams}
+\centering
+\begin{tikzpicture}[node distance=1.6cm]
+  \node[box] (a) {box};
+  \node[obox,right=of a] (b) {obox};
+  \node[gbox,right=of b] (c) {gbox};
+  \node[rbox,right=of c] (d) {rbox};
+  \node[wbox,below=1cm of b] (e) {wbox};
+  \draw[arr] (a) -- node[lbl,above] {arr} (b);
+  \draw[darr] (b) -- node[lbl,above] {darr} (c);
+  \draw[arr] (c) -- (d);
+  \draw[arr] (a) |- (e);
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Code and auto-fit}
+\begin{fitcontent}
+\begin{lstlisting}[language=Python]
+def greet(name):
+    # content taller than the slide is scaled down by fitcontent
+    return "Hello, " + name
+\end{lstlisting}
+\end{fitcontent}
+\end{frame}
+
+\end{document}
